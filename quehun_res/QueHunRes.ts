@@ -63,7 +63,8 @@ function copyImage() {
     const tDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets";
     const img_map = JSON.parse(fs.readFileSync("quehun_res/img_map.json").toString());
     const copied_map = JSON.parse(fs.readFileSync("quehun_res/copied_map.json").toString());
-    const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgCommon/Texture";
+    const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/source/bin/res/texture";
+    // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgCommon/Texture";
     // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgMain/Texture";
     // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgActivityOverview/Texture";
     // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgZDesign/11/texture";

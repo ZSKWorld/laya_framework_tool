@@ -269,7 +269,7 @@ export class BuildProtoDeclare extends BuildBase {
 			const { name, comment, requestType, responseType } = v;
 			const newReqType = this.getInterfaceNameByTypeName(requestType, v.parent);
 			const newResType = this.getInterfaceNameByTypeName(responseType, v.parent);
-			const newComment = `\nreq: {@link ${ newReqType }}\nres: {@link ${ newResType }}`;
+			const newComment = `\nres: {@link ${ newResType }}, req: {@link ${ newReqType }}`;
 			builder.req.push(`${ this.buildTSComments((comment || "") + newComment + `\nmethod: {@link IReqMethod.${ name }}`, 1) }\t${ name } = "${ name }",\n`);
 			builder.libReq.push(`\t${ name }: "${ name }",\n`);
 			builder.reqMethod.push(`${ this.buildTSComments((comment || "") + newComment + `\nmsgId: {@link ENetMessage.${ name }}`, 1) }\t${ name }(data?: ${ newReqType }): Promise<${ newResType }>;\n`);
