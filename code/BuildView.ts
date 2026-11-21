@@ -228,7 +228,7 @@ export class BuildView extends BuildBase {
 				const mediatorPath = path.resolve(ViewDir, pkgName, "mediator", config.folder, `${ baseName }Mediator.ts`);
 
 				if (fs.existsSync(viewPath)) {
-					let regLine = `\t\tregister(EViewID.${ baseName }View, EViewType.${ config.uiType }, ${ baseName }View`;
+					let regLine = `\t\tregister(EViewID.${ baseName }View, ${ config.uiType }, ${ baseName }View`;
 					importLines.add(`import { ${ baseName }View } from "${ toPosixPath(path.relative(cmdDir, viewPath)).replace(".ts", "") }";`);
 
 					if (fs.existsSync(mediatorPath)) {
