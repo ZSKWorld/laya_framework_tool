@@ -224,7 +224,7 @@ export class BuildExcelDeclare extends BuildBase {
 			TS_MODIFY_TIP,
 			`declare interface IConfigManager {`,
 			excelDeclareProps.join("\n"),
-			`\tinit(): Promise<void>;`,
+			`\tinit(): Promise<boolean>;`,
 			`}\n`,
 			GetTemplateContent("cfgMgr3.0"),
 		].join("\n");

@@ -283,7 +283,7 @@ export class BuildProtoDeclare extends BuildBase {
 
 		// 处理核心 Message 内容
 		builder.message.push('declare type ProtoObject<T> = Omit<T, keyof IProto>;\n\n');
-		builder.message.push('declare interface IProto {\n\t$type?: protobuf.Type;\n\ttoJSON?(): ProtoObject<this>;\n}\n\n');
+		builder.message.push('declare interface IProto extends Object {\n\t$type?: protobuf.Type;\n\ttoJSON?(): ProtoObject<this>;\n}\n\n');
 		builder.message.push('declare interface INotify extends IProto {\n\n}\n\n');
 		builder.message.push('declare interface IRequest extends IProto {\n\tignoreError?: boolean;\n}\n\n');
 		builder.message.push('declare interface IResponse extends IProto {\n\terror?: IError;\n}\n\n');

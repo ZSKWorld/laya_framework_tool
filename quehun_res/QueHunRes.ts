@@ -68,6 +68,7 @@ function copyImage() {
     // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgMain/Texture";
     // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgActivityOverview/Texture";
     // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgZDesign/11/texture";
+    // const ttDir = "E:/study/IT/Projects/Laya/3.0/quehun/ui/assets/PkgTest/Texture";
 
     if (!fs.existsSync(ttDir)) return console.error("目标路径不存在");
     const imgUrls = fs.readFileSync("quehun_res/img_urls.txt").toString();
