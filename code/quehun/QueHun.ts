@@ -5,21 +5,17 @@ import * as path from "path";
 
 
 /** 移除spriteatlas文件，删除所有空文件夹 */
-function removeEmptyDirAndSpriteAtlas(dir: string) {
+function removeEmptyDir(dir: string) {
 	fs.readdirSync(dir).forEach(v => {
 		const vPath = path.resolve(dir, v);
 		if (!fs.existsSync(vPath)) return;
 		const stat = fs.statSync(vPath);
 		if (stat.isDirectory()) {
-			removeEmptyDirAndSpriteAtlas(vPath);
+			removeEmptyDir(vPath);
 			const vDirInfos = fs.readdirSync(vPath);
 			if (vDirInfos.length == 0) {
 				fs.rmdirSync(vPath);
-				fs.unlinkSync(vPath + ".meta");
 			}
-		} else if (stat.isFile() && v.endsWith(".spriteatlas")) {
-			fs.unlinkSync(vPath);
-			fs.unlinkSync(vPath + ".meta");
 		}
 	});
 }
@@ -151,5 +147,6 @@ function findLuaContent(dirPath: string) {
 	fs.writeFileSync("code/quehun/luafind.json", JSON.stringify(result));
 }
 // removeEmptyDirAndSpriteAtlas("D:\\liqi\\liqi_unity_project_dev\\Assets\\MyAssets\\pic");
-findExcelContent("E:\\study\\IT\\Projects\\Laya\\3.0\\quehun\\source\\bin\\excel", `coupon_0`);
+// findExcelContent("E:\\study\\IT\\Projects\\Laya\\3.0\\quehun\\source\\bin\\excel", `coupon_0`);
 // findLuaContent("D:\\liqi\\liqi_unity_project_dev\\Assets\\Lua\\LuaScript");
+removeEmptyDir("E:/study/IT/Projects/Laya/3.0/quehun/source/bin/langRes");

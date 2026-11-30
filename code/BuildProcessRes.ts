@@ -2,14 +2,17 @@ import * as fs from "fs";
 import * as path from "path";
 import { BuildBase } from "./BuildBase";
 import { Lang, LangResDir, ResDir } from "./Const";
-import { GetAllDir, GetAllFile } from "./Utils";
+import { GetAllDir, GetAllFile, MakeDir, removeEmptyDir } from "./Utils";
 
 
 export class BuildProcessRes extends BuildBase {
 	doBuild() {
 		this.replaceSpineName();
 		this.moveLobbyVoice();
+		this.copyBundleCharTextures();
+		this.copyBundleTitleTextures();
 		this.moveCharIllustTexture();
+		removeEmptyDir(LangResDir);
 	}
 
 	/** 替换spine文件名 */
@@ -39,6 +42,49 @@ export class BuildProcessRes extends BuildBase {
 		});
 	}
 
+	/** 把bundles里的角色图片复制到项目里 */
+	private copyBundleCharTextures() {
+		const bundleCharTexPath = "E:/study/IT/Projects/Laya/laya_framework_tool/code/quehun_bundle/data/extract/myassets/deco/character";
+		const allSubDir = GetAllDir(bundleCharTexPath);
+		Lang.forEach(v => {
+			const dirPath = path.join(LangResDir, v, "extendRes/charactor");
+			allSubDir.forEach(av => {
+				const avPath = path.join(dirPath, av);
+				if (!fs.existsSync(avPath)) {
+					MakeDir(avPath);
+					const texDirPath = path.join(bundleCharTexPath, av);
+					const allTexs = GetAllFile(texDirPath, true, true, v => v.endsWith(".png") || v.endsWith(".jpg"));
+					allTexs.forEach(tex => {
+						const filename = path.basename(tex);
+						fs.copyFileSync(tex, path.join(avPath, filename));
+					});
+				}
+			});
+		});
+	}
+
+	/** 把bundles里的称号图片复制到项目里 */
+	private copyBundleTitleTextures() {
+		const bundleCharTexPath = "E:/study/IT/Projects/Laya/laya_framework_tool/code/quehun_bundle/data/extract/myassets/deco/title";
+		const allSubDir = GetAllDir(bundleCharTexPath, false, true);
+		allSubDir.forEach(v => {
+			Lang.forEach(lv => {
+				const sourceDirPath = path.join(v, "pic", lv);
+				if (!fs.existsSync(sourceDirPath)) return;
+				const allTex = GetAllFile(sourceDirPath, true, true, v => v.endsWith(".png") || v.endsWith(".jpg"));
+				if (!allTex.length) return;
+				const targetDir = path.join(LangResDir, lv, "extendRes/title");
+				allTex.forEach(tex => {
+					const filename = path.basename(tex);
+					const targetPath = path.join(targetDir, filename.replace("_item.png", "_item.jpg"));
+					if (!fs.existsSync(targetPath))
+						fs.copyFileSync(tex, targetPath);
+				});
+			});
+		});
+	}
+
+	/** 把charactor子目录中的图片提取到顶层目录 */
 	private moveCharIllustTexture() {
 		Lang.forEach(v => {
 			const charDir = path.join(LangResDir, v, "extendRes/charactor");

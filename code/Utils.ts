@@ -28,6 +28,7 @@ export function CopyDir(sourceDir: string, targetDir: string) {
 	}
 }
 
+/** 删除文件 */
 export function RemoveFile(...filePaths: string[]) {
 	filePaths.forEach(filePath => {
 		if (fs.existsSync(filePath) == false) return;
@@ -50,6 +51,22 @@ export function RemoveDir(...dirs: string[]) {
 			}
 		}
 		fs.rmdirSync(dir);
+	});
+}
+
+/** 删除所有空文件夹 */
+export function removeEmptyDir(dir: string) {
+	if (!fs.existsSync(dir)) return;
+	fs.readdirSync(dir).forEach(v => {
+		const vPath = path.resolve(dir, v);
+		const stat = fs.statSync(vPath);
+		if (stat.isDirectory()) {
+			removeEmptyDir(vPath);
+			const vDirInfos = fs.readdirSync(vPath);
+			if (vDirInfos.length == 0) {
+				fs.rmdirSync(vPath);
+			}
+		}
 	});
 }
 
